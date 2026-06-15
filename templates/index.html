@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigQuery Release Notes Hub</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    <div class="glowing-orb orb-1"></div>
+    <div class="glowing-orb orb-2"></div>
+
+    <div class="app-container">
+        <!-- Sidebar / Actions Pane -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-container">
+                    <i class="fa-solid fa-database logo-icon"></i>
+                </div>
+                <div>
+                    <h1>BigQuery</h1>
+                    <p class="subtitle">Release Notes Monitor</p>
+                </div>
+            </div>
+
+            <nav class="nav-controls">
+                <button id="refresh-btn" class="btn btn-primary">
+                    <i class="fa-solid fa-arrows-rotate spinner-icon" id="spinner"></i>
+                    <span>Refresh Feed</span>
+                </button>
+            </nav>
+
+            <!-- Tweet Composer Card -->
+            <div class="tweet-composer-card" id="composer-card">
+                <h3><i class="fa-brands fa-x-twitter"></i> Tweet Composer</h3>
+                <p class="composer-instruction">Select a release note card from the right to prepare a tweet.</p>
+                <div class="composer-body hidden" id="composer-body">
+                    <div class="tweet-preview-container">
+                        <textarea id="tweet-text" rows="5" maxlength="280" placeholder="Compose your tweet..."></textarea>
+                        <div class="char-counter"><span id="char-count">0</span> / 280</div>
+                    </div>
+                    <button id="tweet-submit-btn" class="btn btn-tweet">
+                        <i class="fa-brands fa-x-twitter"></i> Post to X / Twitter
+                    </button>
+                </div>
+            </div>
+            
+            <footer class="sidebar-footer">
+                <p>Data source: Google Cloud</p>
+                <p>&copy; 2026 BigQuery Hub</p>
+            </footer>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="content-header">
+                <h2>Latest Updates</h2>
+                <span class="badge" id="status-badge">Loading...</span>
+            </header>
+
+            <!-- Error Banner -->
+            <div id="error-banner" class="error-banner hidden">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span id="error-msg">Failed to fetch updates. Please try again.</span>
+            </div>
+
+            <!-- Release Notes List -->
+            <div class="notes-container" id="notes-list">
+                <!-- Skeleton Loader -->
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Custom Script -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
